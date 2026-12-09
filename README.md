@@ -7,9 +7,25 @@ Ziploy CLI is a :zap: lightning fast command‑line script that automates deploy
 
 **Important:** To successfully receive and apply your deployment, the target WordPress site must have the [Ziploy WordPress Plugin](https://www.ziploy.com) installed. This plugin is required whether you run deployments from GitHub Actions or directly from your local machine.
 
+## Prebuilt binaries (Linux)
+
+Built from [ziploy-pro `ziploy-cli-src`](https://github.com/code-soup/ziploy-pro/tree/master/ziploy-cli-src) (Ziploy PRO HTTP upload CLI). Paths are stable for [ziploy-github-action](https://github.com/code-soup/ziploy-github-action) downloads:
+
+| Path | Architecture |
+|------|----------------|
+| `dist/x86_64/ziploy-cli` | 64-bit x86 (`uname -m`: `x86_64`) |
+| `dist/i686/ziploy-cli` | 32-bit x86 (`uname -m`: `i686`, `i386`) |
+| `dist/arm64/ziploy-cli` | 64-bit ARM (`aarch64`, `arm64`) |
+
+Raw URL pattern (default branch):
+
+`https://raw.githubusercontent.com/code-soup/ziploy-cli/master/dist/<arch>/ziploy-cli`
+
+Replace `<arch>` with `x86_64`, `i686`, or `arm64`. The GitHub Action picks `<arch>` from the runner via `uname -m`.
+
 ## Installation
 
--   Download script
+-   Download the binary for your architecture from `dist/` above (or use the raw URL)
 -   add `.ziployconfig` per instructions below
 -   run `chmod u+x ./ziploy-cli`
 -   run `./ziploy-cli`
